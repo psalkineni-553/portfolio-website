@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PORTFOLIO_DATA } from "@/lib/data";
 
 export function Footer() {
@@ -8,12 +9,12 @@ export function Footer() {
           © {new Date().getFullYear()} {PORTFOLIO_DATA.profile.name}. All rights reserved.
         </p>
         <div className="flex items-center gap-6 text-sm text-zinc-500">
-          <a href="#work" className="hover:text-zinc-300 transition-colors">
+          <Link href="/#work" className="hover:text-zinc-300 transition-colors">
             Case Studies
-          </a>
-          <a href="#contact" className="hover:text-zinc-300 transition-colors">
+          </Link>
+          <Link href="/#contact" className="hover:text-zinc-300 transition-colors">
             Contact
-          </a>
+          </Link>
           <a
             href={PORTFOLIO_DATA.profile.github}
             target="_blank"

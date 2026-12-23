@@ -1,0 +1,37 @@
+{
+  "dataset": "deterministic synthetic January 2026 retail history",
+  "environment": {
+    "python": "3.12.16",
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "versions": {
+    "duckdb": "1.5.6",
+    "dbt-core": "1.12.8",
+    "dbt-duckdb": "1.9.6"
+  },
+  "raw_rows": {
+    "orders": 31000,
+    "payments": 57226,
+    "refunds": 3193
+  },
+  "seconds": {
+    "generate": 2.1368,
+    "initial_load": 28.5082,
+    "replay_load": 25.2624,
+    "build_and_test": 2.0413,
+    "report": 0.0638
+  },
+  "initial_load_orders_per_second": 1087.41,
+  "replay_preserved_raw_counts_and_amounts": true,
+  "summary": {
+    "orders": 31000,
+    "collected_cents": 729886617,
+    "refunded_cents": 20723232,
+    "net_receipts_cents": 709163385,
+    "late_deliveries": 14438,
+    "delivered_orders": 28613,
+    "late_delivery_rate": 0.5046
+  },
+  "scope": "Single local measurement including process startup; not a production SLA or optimization comparison."
+}

@@ -1,3 +1,5 @@
+import { RETAIL_CASE_PATH, RETAIL_CODE, RETAIL_REPO } from "./retail-case-study";
+
 export type CaseStudyCategory = "work" | "data-ai" | "cloud-product";
 
 export interface MetricItem {
@@ -46,6 +48,8 @@ export interface CaseStudy {
   codeSnippet: string;
   liveUrl?: string;
   repoUrl?: string;
+  caseStudyUrl?: string;
+  proofImage?: string;
 }
 
 export const PORTFOLIO_DATA = {
@@ -340,37 +344,25 @@ LEFT JOIN \`analytics.stg_sheets_overrides\` o USING (video_id, event_date);`,
       id: "retail-elt-platform",
       title: "Retail Revenue & Fulfillment ELT Data Platform",
       role: "Data / Analytics Engineer · Personal Project",
-      period: "2026",
+      period: "Dec 2026",
       category: "data-ai",
       categoryLabel: "Data & AI Systems",
-      status: "Local pipeline verified · Snowflake loader implemented",
-      highlight: "3,100 orders modeled · 20 dbt checks + 11 Python tests",
+      status: "Live Snowflake run verified · Airflow scheduling tested in Docker",
+      highlight: "3,100 Snowflake orders · 20 dbt checks · 19 Python tests",
       problem:
-        "Raw retail order, payment, and refund feeds frequently contain duplicate events, late-arriving corrections, and malformed rows that silently break revenue reconciliation in reporting marts.",
+        "Duplicate payment events, late corrections and malformed source rows can silently distort retail reporting. The goal was to reconcile orders, split payments and partial refunds into reliable reporting marts.",
       user:
-        "Finance and business analytics stakeholders needing reconciled daily revenue and fulfillment marts with auditable rerun consistency.",
+        "A simulated retail finance and analytics team needing auditable daily net receipts, customer activity and fulfillment performance. All business data is synthetic.",
       workflow:
-        "Built a complete local ELT platform orchestrated by an Apache Airflow DAG covering extraction, DuckDB loading with incremental upserts and invalid-record quarantine, dbt Core transformations into order facts, customer dimensions, and daily reporting marts, plus automated KPI exports and a Snowflake loader ready for cloud execution.",
+        "Built Python validation, quarantine and transactional raw upserts; loaded 31 daily batches to Snowflake through PUT, COPY INTO and MERGE; then built six dbt staging and reporting models. Verified Airflow scheduling and a three-day backfill separately against DuckDB in Docker.",
       proof:
-        "Processed 3,100 synthetic retail orders through transactional failure recovery and late-arriving correction logic. Validated end-to-end accuracy with 11 Python tests (pytest) and 20 dbt data-quality checks covering payment/refund reconciliation and idempotent rerun consistency.",
-      techStack: [
-        "Python",
-        "SQL",
-        "dbt Core",
-        "DuckDB",
-        "Apache Airflow",
-        "Snowflake Loader",
-        "pytest",
-      ],
-      codeTitle: "airflow_retail_elt_dag.py · End-to-End Orchestration",
-      codeSnippet: `# Airflow DAG: extract -> incremental load & quarantine -> dbt -> KPI export
-with DAG("retail_revenue_elt", schedule="@daily", catchup=False) as dag:
-    extract = PythonOperator(task_id="extract_retail_feeds", python_callable=extract_feeds)
-    load    = PythonOperator(task_id="upsert_and_quarantine", python_callable=load_duckdb_incremental)
-    dbt_run = BashOperator(task_id="dbt_build_marts", bash_command="dbt build --select +mart_daily_revenue")
-    reconcile = PythonOperator(task_id="reconcile_payments_refunds", python_callable=export_kpis)
-
-    extract >> load >> dbt_run >> reconcile`,
+        "All six models and 20 dbt checks passed on live Snowflake, with financial totals matching the local baseline exactly. Verified a zero-copy transient clone, 19 passing Python tests in GitHub Actions, and a 31,000-order local replay benchmark. Original screenshots and downloadable evidence are in the full case study.",
+      techStack: ["Python", "SQL", "Snowflake", "dbt Core", "DuckDB", "Apache Airflow", "Docker", "pytest", "GitHub Actions"],
+      codeTitle: "fct_orders.sql · Aggregate before joining",
+      codeSnippet: RETAIL_CODE,
+      repoUrl: RETAIL_REPO,
+      caseStudyUrl: RETAIL_CASE_PATH,
+      proofImage: "/case-studies/retail/snowflake-reconciliation.jpg",
     },
     {
       id: "stride-ai-trainer",

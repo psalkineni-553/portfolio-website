@@ -1,7 +1,10 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { RETAIL_CASE_PATH } from "@/lib/retail-case-study";
 import { PORTFOLIO_DATA, type CaseStudyCategory } from "@/lib/data";
-import { ExternalLink, Code2, Sparkles } from "lucide-react";
+import { ExternalLink, Code2, Sparkles, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 type FilterValue = "all" | CaseStudyCategory;
@@ -34,6 +37,9 @@ export function CaseStudies() {
               workflow architecture, and verifiable proof across ETL/ELT, schema design, data quality,
               and AI systems.
             </p>
+            <Link href={RETAIL_CASE_PATH} className="inline-flex items-center gap-2 text-sm font-medium text-indigo-300 hover:text-indigo-200 mt-5">
+              Featured: the verified retail ELT case study <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -58,6 +64,7 @@ export function CaseStudies() {
           {visibleStudies.map((project) => (
             <motion.article
               key={project.id}
+              id={project.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
@@ -117,6 +124,11 @@ export function CaseStudies() {
                     </div>
                   </div>
 
+                  {project.caseStudyUrl && (
+                    <Link href={project.caseStudyUrl} className="inline-flex items-center gap-2 rounded-full bg-indigo-600 hover:bg-indigo-500 px-5 py-3 mt-7 text-sm font-semibold text-white transition-colors">
+                      Read the full case study <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  )}
                   {(project.liveUrl || project.repoUrl) && (
                     <div className="flex flex-wrap items-center gap-5 mt-7">
                       {project.liveUrl && (
@@ -147,7 +159,16 @@ export function CaseStudies() {
               </div>
 
               {/* Right Column: Code + Stack */}
-              <div className="lg:col-span-7 flex flex-col justify-center gap-5">
+              <div className="lg:col-span-7 flex flex-col justify-center gap-5 min-w-0">
+                {project.proofImage && project.caseStudyUrl && (
+                  <Link href={project.caseStudyUrl} className="block rounded-2xl border border-zinc-800 overflow-hidden bg-zinc-900/80 group">
+                    <div className="flex items-center justify-between gap-3 px-5 py-3 text-xs font-mono text-emerald-300 border-b border-zinc-800">
+                      <span>Original Snowflake verification</span><ArrowUpRight className="w-4 h-4 shrink-0" />
+                    </div>
+                    <Image src={project.proofImage} width={1120} height={550} sizes="(min-width: 1024px) 640px, 100vw" alt="Snowflake query result: original and zero-copy clone each contain 3,100 synthetic orders with identical financial totals" className="w-full h-auto" />
+                    <p className="px-5 py-3 text-xs leading-relaxed text-zinc-400">Live trial execution · Synthetic retail data · Open the case study for full-size proof</p>
+                  </Link>
+                )}
                 <div className="w-full bg-zinc-900/80 rounded-2xl border border-zinc-800/80 overflow-hidden shadow-2xl">
                   <div className="flex items-center justify-between px-5 py-3.5 bg-zinc-950/70 border-b border-zinc-800/80">
                     <div className="flex gap-2">
